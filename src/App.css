@@ -1,0 +1,89 @@
+:root { --primary: #0f172a; --accent: #2563eb; --bg: #f8fafc; --text: #334155; --white: #ffffff; }
+
+body { margin: 0; font-family: 'Pretendard', sans-serif; background-color: var(--bg); color: var(--text); }
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+/* 헤더 & 탭 */
+.main-header { text-align: center; margin-bottom: 40px; }
+.main-header h1 { font-size: 2.5rem; color: var(--primary); margin-bottom: 10px; }
+.tab-menu { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+.tab-menu button { padding: 12px 20px; font-size: 1rem; font-weight: bold; border: none; border-radius: 30px; cursor: pointer; background: #e2e8f0; color: #64748b; transition: 0.2s; }
+.tab-menu button.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+/* 대학/학과/과목 카드 공통 */
+.univ-grid, .major-comparison, .subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.univ-card, .major-card, .subject-card { background: var(--white); padding: 30px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; transition: 0.2s; position: relative; }
+.univ-card:hover, .subject-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.univ-badge { position: absolute; top: 20px; right: 20px; background: #dbeafe; color: var(--accent); padding: 4px 8px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; }
+.tags span { background: #f1f5f9; padding: 4px 8px; margin-right: 5px; border-radius: 4px; font-size: 0.85rem; color: #475569; }
+
+/* 상세 화면들 */
+.univ-detail { background: var(--white); padding: 40px; border-radius: 20px; }
+.back-btn { background: none; border: none; font-size: 1rem; color: #64748b; margin-bottom: 20px; cursor: pointer; }
+.benefit-box, .strength-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 20px; border-radius: 12px; margin-top: 20px; }
+.benefit-box li { list-style: none; margin-bottom: 8px; }
+.strength-box { background: #eff6ff; border-color: #bfdbfe; }
+
+/* 통계 차트 */
+.chart-section { margin-top: 60px; border-top: 2px dashed #e2e8f0; padding-top: 40px; }
+.stat-toggle { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
+.stat-toggle button { padding: 10px 20px; border: 2px solid #e2e8f0; background: white; border-radius: 20px; cursor: pointer; font-weight: bold; color: #64748b; }
+.stat-toggle button.active { border-color: var(--accent); color: var(--accent); background: #eff6ff; }
+.stat-dashboard { background: white; padding: 30px; border-radius: 20px; border: 1px solid #e2e8f0; }
+.kpi-cards { display: flex; justify-content: space-around; margin-bottom: 40px; flex-wrap: wrap; gap: 20px; }
+.kpi-card { text-align: center; background: #f8fafc; padding: 20px; border-radius: 12px; min-width: 120px; }
+.kpi-card .value { font-size: 1.8rem; font-weight: bold; color: var(--primary); display: block; margin-top: 5px; }
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+/* 고교 가이드 체크리스트 */
+.check-item { display: flex; gap: 15px; padding: 15px; background: #f8fafc; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+.check-item:hover { background: #f1f5f9; }
+.check-item.checked { background: #eff6ff; border: 1px solid var(--accent); }
+.sub-info strong { color: var(--primary); }
+.sub-info span { font-size: 0.85rem; color: #64748b; }
+
+/* [NEW] AI 챗봇 스타일 (버튼형) */
+.chat-container { max-width: 600px; margin: 0 auto; background: white; border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; height: 600px; display: flex; flex-direction: column; }
+.chat-window { flex: 1; padding: 20px; overflow-y: auto; background: #f8fafc; }
+.message-bubble { display: flex; margin-bottom: 15px; }
+.message-bubble.ai { justify-content: flex-start; }
+.message-bubble.user { justify-content: flex-end; }
+.bubble-content { max-width: 70%; padding: 12px 18px; border-radius: 15px; font-size: 0.95rem; line-height: 1.5; position: relative; }
+.message-bubble.ai .bubble-content { background: white; border: 1px solid #e2e8f0; color: var(--text); border-top-left-radius: 2px; }
+.message-bubble.user .bubble-content { background: var(--accent); color: white; border-top-right-radius: 2px; }
+.avatar { margin-right: 5px; font-size: 1.2rem; }
+
+/* 질문 선택 버튼 영역 */
+.chat-selection-area { padding: 20px; background: white; border-top: 1px solid #e2e8f0; max-height: 280px; overflow-y: auto; }
+.selection-title { margin: 0 0 15px 0; font-size: 0.9rem; color: #64748b; font-weight: bold; text-align: center; }
+.question-chips { display: flex; flex-direction: column; gap: 10px; }
+.chip-btn { text-align: left; background: white; border: 1px solid #cbd5e1; padding: 12px 15px; border-radius: 12px; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; color: var(--text); display: flex; align-items: center; gap: 10px; }
+.chip-btn:hover { background: #f1f5f9; border-color: var(--accent); transform: translateX(5px); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.chip-category { font-size: 0.75rem; background: #eff6ff; color: var(--accent); padding: 3px 6px; border-radius: 4px; font-weight: bold; white-space: nowrap; }
+
+/* [NEW] 포트폴리오 스타일 */
+.portfolio-container { background: #525659; padding: 40px; border-radius: 10px; min-height: 800px; }
+.portfolio-paper { background: white; max-width: 800px; margin: 0 auto; padding: 60px; min-height: 900px; box-shadow: 0 0 20px rgba(0,0,0,0.3); position: relative; }
+.print-title { text-align: center; font-size: 2rem; border-bottom: 3px solid var(--primary); padding-bottom: 20px; margin-bottom: 30px; }
+.portfolio-info { text-align: right; color: #64748b; margin-bottom: 40px; }
+.portfolio-section { margin-bottom: 40px; }
+.portfolio-section h3 { color: var(--primary); border-left: 5px solid var(--accent); padding-left: 10px; }
+.checked-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.tag { background: #eff6ff; color: var(--accent); padding: 5px 12px; border-radius: 20px; font-weight: bold; border: 1px solid #bfdbfe; }
+.empty-msg { color: #94a3b8; font-style: italic; }
+textarea { width: 100%; padding: 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 1rem; line-height: 1.6; resize: vertical; background: #f8fafc; }
+.print-btn { display: block; width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 1.2rem; font-weight: bold; cursor: pointer; margin-top: 30px; }
+.print-btn:hover { background: #1e293b; }
+
+/* 인쇄 시 숨김 처리 (버튼 등) */
+@media print {
+  .no-print { display: none !important; }
+  .portfolio-container { padding: 0; background: white; }
+  .portfolio-paper { box-shadow: none; padding: 0; margin: 0; width: 100%; }
+  body { background: white; }
+  .container { max-width: 1000px; width: 100%; margin: 0; padding: 0; }
+}
+
+@media (max-width: 600px) {
+  .chat-container { height: calc(100vh - 200px); }
+}

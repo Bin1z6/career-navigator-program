@@ -1,0 +1,11 @@
+/* src/index.css */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+#root {
+  width: 100%; /* 이게 없으면 내용물이 한쪽에 쏠립니다 */
+  margin: 0 auto;
+}
